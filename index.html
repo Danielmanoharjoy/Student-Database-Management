@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero__title">
+      <h1>Student Database Management System</h1>
+      <p>One dashboard to manage applications, students, teachers and fees.</p>
+    </div>
+
+    <div class="home-card home-card--main">
+      <div class="home-grid">
+        <a class="home-action" href="{{ url_for('application_form') }}">
+          <div class="home-action__icon home-action__icon--app">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </div>
+          <div class="home-action__title">Application Form</div>
+          <div class="home-action__desc">Add a new student by filling personal, academic, contact, fee and documents.</div>
+        </a>
+
+        <a class="home-action" href="{{ url_for('student_management') }}">
+          <div class="home-action__icon home-action__icon--stu">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="home-action__title">Student Management</div>
+          <div class="home-action__desc">Filter by class, view strength, and edit or delete student records.</div>
+        </a>
+
+        <a class="home-action" href="{{ url_for('attendance_page') }}">
+          <div class="home-action__icon home-action__icon--teach">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div class="home-action__title">Teacher Management</div>
+          <div class="home-action__desc">Placeholder page. Later you can add teacher CRUD and assignments.</div>
+        </a>
+
+        <a class="home-action" href="{{ url_for('marks_page') }}">
+          <div class="home-action__icon home-action__icon--fee">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <div class="home-action__title">Fee Management</div>
+          <div class="home-action__desc">Placeholder page. Later you can track payments and generate receipts.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

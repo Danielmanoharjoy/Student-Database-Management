@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="placeholder">
+    <div class="placeholder__card">
+      <div class="placeholder__icon">
+        <i class="fa-solid {{ icon or 'fa-circle' }}"></i>
+      </div>
+      <h2>{{ title or "Module" }}</h2>
+      <p>This page is a placeholder. You can build the CRUD / tables here later.</p>
+      <a class="btn btn--secondary" href="{{ url_for('student_management') }}">
+        <i class="fa-solid fa-arrow-left"></i> Back to Students
+      </a>
+    </div>
+  </section>
+{% endblock %}
+

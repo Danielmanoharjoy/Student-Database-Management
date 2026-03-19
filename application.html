@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Application Form - Student Database</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="application.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation -->
+    <aside class="sidebar" aria-label="Application navigation">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-user-pen"></i></div>
+        <div>
+          <div class="brand-title">Student DBMS</div>
+          <div class="brand-sub">Application Form</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="#personal" data-icon="fa-user">
+          <i class="fa-solid fa-user"></i>
+          <span>Personal Details</span>
+        </a>
+        <a class="nav-link" href="#academic" data-icon="fa-graduation-cap">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Academic Details</span>
+        </a>
+        <a class="nav-link" href="#contact" data-icon="fa-phone">
+          <i class="fa-solid fa-phone"></i>
+          <span>Contact</span>
+        </a>
+        <a class="nav-link" href="#fees" data-icon="fa-wallet">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Fees</span>
+        </a>
+        <a class="nav-link" href="#documents" data-icon="fa-file">
+          <i class="fa-solid fa-file"></i>
+          <span>Documents</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="btn btn-ghost" href="index.html">
+          <i class="fa-solid fa-house"></i>
+          Back to Home
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <header class="content-header">
+        <div>
+          <h1><i class="fa-solid fa-file-signature"></i> Application Form</h1>
+          <p>Fill in student details carefully. Use the navigation to jump between sections.</p>
+        </div>
+      </header>
+
+      <form id="applicationForm" class="form-card">
+        <!-- Personal Details -->
+        <section id="personal" class="form-section" aria-label="Personal details">
+          <div class="section-head">
+            <h2><i class="fa-solid fa-user"></i> Personal Details</h2>
+            <span class="pill">Step 1</span>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="firstName">First Name *</label>
+              <input id="firstName" name="firstName" type="text" placeholder="Enter first name" required />
+            </div>
+
+            <div class="field">
+              <label for="middleName">Middle Name</label>
+              <input id="middleName" name="middleName" type="text" placeholder="Enter middle name (optional)" />
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last Name *</label>
+              <input id="lastName" name="lastName" type="text" placeholder="Enter last name" required />
+            </div>
+
+            <div class="field full">
+              <label>Gender *</label>
+              <div class="radio-row">
+                <label class="radio">
+                  <input type="radio" name="gender" value="Male" required />
+                  <span><i class="fa-solid fa-mars"></i> Male</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="gender" value="Female" required />
+                  <span><i class="fa-solid fa-venus"></i> Female</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="gender" value="Others" required />
+                  <span><i class="fa-solid fa-people-group"></i> Others</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="dob">Date of Birth *</label>
+              <input id="dob" name="dob" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="fatherName">Father Name *</label>
+              <input id="fatherName" name="fatherName" type="text" placeholder="Enter father name" required />
+            </div>
+
+            <div class="field">
+              <label for="motherName">Mother Name *</label>
+              <input id="motherName" name="motherName" type="text" placeholder="Enter mother name" required />
+            </div>
+
+            <div class="field">
+              <label for="caste">Caste *</label>
+              <select id="caste" name="caste" required>
+                <option value="" disabled selected>Select caste</option>
+                <option value="OBC">OBC</option>
+                <option value="General">General</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="motherTongue">Mother Tongue *</label>
+              <input id="motherTongue" name="motherTongue" type="text" placeholder="e.g., Hindi / Marathi / Tamil" required />
+            </div>
+
+            <div class="field">
+              <label for="religion">Religion *</label>
+              <select id="religion" name="religion" required>
+                <option value="" disabled selected>Select religion</option>
+                <option value="Christian">Christian</option>
+                <option value="Muslim">Muslim</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Buddhist">Buddhist</option>
+                <option value="Jain">Jain</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academic Details -->
+        <section id="academic" class="form-section" aria-label="Academic details">
+          <div class="section-head">
+            <h2><i class="fa-solid fa-graduation-cap"></i> Academic Details</h2>
+            <span class="pill">Step 2</span>
+          </div>
+
+          <div class="grid">
+            <div class="field full">
+              <label for="prevSchool">Previous School Name *</label>
+              <input id="prevSchool" name="prevSchool" type="text" placeholder="Enter previous school name" required />
+            </div>
+
+            <div class="field">
+              <label for="prevClass">Previous Class *</label>
+              <select id="prevClass" name="prevClass" required>
+                <option value="" disabled selected>Select class</option>
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="prevMarks">Previous Class Marks *</label>
+              <input id="prevMarks" name="prevMarks" type="number" min="0" max="100" placeholder="e.g., 85" required />
+            </div>
+
+            <div class="field">
+              <label for="presentClass">Present Class *</label>
+              <select id="presentClass" name="presentClass" required>
+                <option value="" disabled selected>Select class</option>
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+
+            <div class="field full info-note">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Tip: You can later connect this form to a database to save student records.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="form-section" aria-label="Contact details">
+          <div class="section-head">
+            <h2><i class="fa-solid fa-phone"></i> Contact</h2>
+            <span class="pill">Step 3</span>
+          </div>
+
+          <div class="grid">
+            <div class="field full">
+              <label for="address">Address *</label>
+              <textarea id="address" name="address" rows="3" placeholder="Enter address" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" placeholder="example@mail.com" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone *</label>
+              <input id="phone" name="phone" type="tel" placeholder="Enter phone number" required />
+            </div>
+
+            <div class="field">
+              <label for="altPhone">Alternative Phone</label>
+              <input id="altPhone" name="altPhone" type="tel" placeholder="Enter alternative phone (optional)" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Fees -->
+        <section id="fees" class="form-section" aria-label="Fee details">
+          <div class="section-head">
+            <h2><i class="fa-solid fa-wallet"></i> Fee Details</h2>
+            <span class="pill">Step 4</span>
+          </div>
+
+          <div class="grid">
+            <div class="field full">
+              <label for="totalAmount">Total Amount *</label>
+              <input id="totalAmount" name="totalAmount" type="number" min="0" step="1" placeholder="Enter total fee amount" required />
+            </div>
+          </div>
+        </section>
+
+        <!-- Documents -->
+        <section id="documents" class="form-section" aria-label="Documents">
+          <div class="section-head">
+            <h2><i class="fa-solid fa-file"></i> Documents</h2>
+            <span class="pill">Step 5</span>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="aadhar">Aadhar Card (PDF/JPG/PNG)</label>
+              <input id="aadhar" name="aadhar" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <small class="file-hint" id="aadharHint">No file selected</small>
+            </div>
+
+            <div class="field">
+              <label for="tc">T.C (PDF/JPG/PNG)</label>
+              <input id="tc" name="tc" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <small class="file-hint" id="tcHint">No file selected</small>
+            </div>
+
+            <div class="field">
+              <label for="casteCert">Caste Certificate (PDF/JPG/PNG)</label>
+              <input id="casteCert" name="casteCert" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <small class="file-hint" id="casteCertHint">No file selected</small>
+            </div>
+
+            <div class="field full">
+              <label for="photo">Student Photo (JPG/PNG preferred)</label>
+              <input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png,.pdf" />
+              <small class="file-hint" id="photoHint">No file selected</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Buttons -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i>
+            Submit
+          </button>
+
+          <button type="reset" class="btn btn-secondary">
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset
+          </button>
+
+          <a class="btn btn-ghost" href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Back to Home
+          </a>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+    </main>
+  </div>
+
+  <script src="application.js"></script>
+
+</body>
+</html>

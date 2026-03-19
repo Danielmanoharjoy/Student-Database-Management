@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="students-page">
+    <div class="panel">
+      <div class="panel__top">
+        <div class="stat">
+          <div class="stat__label">Total Strength</div>
+          <div class="stat__value">{{ total_strength }}</div>
+          <div class="stat__hint">Total students added to the system.</div>
+        </div>
+
+        <div class="filter">
+          <form method="GET" action="{{ url_for('student_management') }}">
+            <label class="filter__label">Select Class</label>
+            <div class="filter__row">
+              <select class="select" name="class_level" onchange="this.form.submit()">
+                <option value="" {% if not selected_class %}selected{% endif %}>-- Select --</option>
+                {% for c in classes %}
+                  <option value="{{ c }}" {% if selected_class==c %}selected{% endif %}>
+                    {{ c }}th ({{ counts_by_class[c] }})
+                  </option>
+                {% endfor %}
+              </select>
+              <button class="btn btn--secondary" type="submit">View</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {% if not selected_class %}
+        <div class="three-cards">
+          <a class="three-card three-card--add" href="{{ url_for('application_form') }}">
+            <div class="three-card__icon"><i class="fa-solid fa-user-plus"></i></div>
+            <div class="three-card__title">Add Student</div>
+            <div class="three-card__desc">Open the application form and store data in MySQL.</div>
+          </a>
+
+          <a class="three-card three-card--att" href="{{ url_for('attendance_page') }}">
+            <div class="three-card__icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="three-card__title">Student Attendance</div>
+            <div class="three-card__desc">Placeholder page for attendance records.</div>
+          </a>
+
+          <a class="three-card three-card--marks" href="{{ url_for('marks_page') }}">
+            <div class="three-card__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="three-card__title">Student Marks</div>
+            <div class="three-card__desc">Placeholder page for marks management.</div>
+          </a>
+        </div>
+      {% else %}
+        <div class="table-wrap">
+          <div class="table-title">
+            <i class="fa-solid fa-people-group"></i>
+            <span>Students in {{ selected_class }}th Class</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th style="width:70px;">S.No</th>
+                  <th style="width:120px;">Student ID</th>
+                  <th>Name</th>
+                  <th style="width:190px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% if class_students and class_students|length > 0 %}
+                  {% for row in class_students %}
+                    <tr>
+                      <td>{{ loop.index }}</td>
+                      <td><span class="badge">{{ row[1] }}</span></td>
+                      <td>
+                        {% if row[3] %}
+                          {{ row[2] }} {{ row[3] }} {{ row[4] }}
+                        {% else %}
+                          {{ row[2] }} {{ row[4] }}
+                        {% endif %}
+                      </td>
+                      <td>
+                        <div class="actions">
+                          <a class="btn btn--tiny btn--primary" href="{{ url_for('edit_student', student_id=row[0]) }}">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                          </a>
+
+                          <form class="delete-form" method="POST" action="{{ url_for('delete_student', student_id=row[0]) }}" onsubmit="return confirm('Delete this student?');">
+                            <button class="btn btn--tiny btn--danger" type="submit">
+                              <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="4" class="empty">
+                      No students found for this class yet. Add a student from the Application Form.
+                    </td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+

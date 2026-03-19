@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="form-page">
+    <div class="form-shell">
+      <aside class="form-sidebar">
+        <div class="form-sidebar__title">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>Edit Student</span>
+        </div>
+
+        <div class="sidebar-summary">
+          <div class="sidebar-summary__row">
+            <span class="sidebar-summary__label">Student ID</span>
+            <span class="sidebar-summary__value">{{ student.student_code }}</span>
+          </div>
+          <div class="sidebar-summary__row">
+            <span class="sidebar-summary__label">Class</span>
+            <span class="sidebar-summary__value">{{ student.class_level }}th</span>
+          </div>
+        </div>
+
+        <a class="form-sidebar__link" href="#personal"><span class="dot dot--1"></span> Personal Details</a>
+        <a class="form-sidebar__link" href="#academic"><span class="dot dot--2"></span> Academic Details</a>
+        <a class="form-sidebar__link" href="#contact"><span class="dot dot--3"></span> Contact</a>
+        <a class="form-sidebar__link" href="#fees"><span class="dot dot--4"></span> Fee Details</a>
+        <a class="form-sidebar__link" href="#documents"><span class="dot dot--5"></span> Documents</a>
+      </aside>
+
+      <div class="form-content">
+        <div class="form-header">
+          <div class="form-header__icon">
+            <i class="fa-solid fa-user-pen"></i>
+          </div>
+          <div>
+            <h2>Update Student Information</h2>
+            <p>Edit fields and optionally upload new documents.</p>
+          </div>
+        </div>
+
+        <form class="student-form" method="POST" action="{{ url_for('edit_student', student_id=student.id) }}" enctype="multipart/form-data">
+          <section id="personal" class="form-section">
+            <h3><i class="fa-solid fa-id-card"></i> Personal Details</h3>
+
+            <div class="grid2">
+              <div class="field">
+                <label>First Name</label>
+                <input name="first_name" required type="text" value="{{ student.first_name }}" />
+              </div>
+              <div class="field">
+                <label>Middle Name</label>
+                <input name="middle_name" type="text" value="{{ student.middle_name or '' }}" />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Last Name</label>
+                <input name="last_name" required type="text" value="{{ student.last_name }}" />
+              </div>
+
+              <div class="field">
+                <label>Gender</label>
+                <div class="radio-row">
+                  <label class="radio">
+                    <input type="radio" name="gender" value="Male" {% if student.gender=='Male' %}checked{% endif %} required />
+                    <span>Male</span>
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="gender" value="Female" {% if student.gender=='Female' %}checked{% endif %} required />
+                    <span>Female</span>
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="gender" value="Others" {% if student.gender=='Others' %}checked{% endif %} required />
+                    <span>Others</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Date of Birth</label>
+                <input name="dob" required type="date" value="{{ student.dob.strftime('%Y-%m-%d') if student.dob else '' }}" />
+              </div>
+              <div class="field">
+                <label>Caste</label>
+                <select name="caste" required>
+                  <option value="" disabled {% if not student.caste %}selected{% endif %}>Select</option>
+                  <option value="OBC" {% if student.caste=='OBC' %}selected{% endif %}>OBC</option>
+                  <option value="General" {% if student.caste=='General' %}selected{% endif %}>General</option>
+                  <option value="SC" {% if student.caste=='SC' %}selected{% endif %}>SC</option>
+                  <option value="ST" {% if student.caste=='ST' %}selected{% endif %}>ST</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Father Name</label>
+                <input name="father_name" required type="text" value="{{ student.father_name }}" />
+              </div>
+              <div class="field">
+                <label>Mother Name</label>
+                <input name="mother_name" required type="text" value="{{ student.mother_name }}" />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Mother Tongue</label>
+                <input name="mother_tongue" required type="text" value="{{ student.mother_tongue }}" />
+              </div>
+              <div class="field">
+                <label>Religion</label>
+                <select name="religion" required>
+                  <option value="" disabled {% if not student.religion %}selected{% endif %}>Select</option>
+                  <option value="Christian" {% if student.religion=='Christian' %}selected{% endif %}>Christian</option>
+                  <option value="Muslim" {% if student.religion=='Muslim' %}selected{% endif %}>Muslim</option>
+                  <option value="Hindi" {% if student.religion=='Hindi' %}selected{% endif %}>Hindi</option>
+                  <option value="Buddhist" {% if student.religion=='Buddhist' %}selected{% endif %}>Buddhist</option>
+                  <option value="Jain" {% if student.religion=='Jain' %}selected{% endif %}>Jain</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section id="academic" class="form-section">
+            <h3><i class="fa-solid fa-book-open"></i> Academic Details</h3>
+
+            <div class="field">
+              <label>Previous School Name</label>
+              <input name="previous_school_name" required type="text" value="{{ student.previous_school_name }}" />
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Previous Class</label>
+                <select name="previous_class" required>
+                  {% for c in classes %}
+                    <option value="{{ c }}" {% if student.previous_class==c %}selected{% endif %}>
+                      {{ c }}th
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="field">
+                <label>Previous Class Marks</label>
+                <input name="previous_class_marks" required type="number" min="0" step="0.01" value="{{ student.previous_class_marks }}" />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Present Class</label>
+                <input type="text" value="{{ student.present_class }}th" disabled />
+              </div>
+              <div class="field">
+                <label>Present Class Marks</label>
+                <input name="present_class_marks" required type="number" min="0" step="0.01" value="{{ student.present_class_marks }}" />
+              </div>
+            </div>
+          </section>
+
+          <section id="contact" class="form-section">
+            <h3><i class="fa-solid fa-address-book"></i> Contact</h3>
+
+            <div class="field">
+              <label>Address</label>
+              <textarea name="address" required rows="3">{{ student.address }}</textarea>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Email</label>
+                <input name="email" required type="email" value="{{ student.email }}" />
+              </div>
+              <div class="field">
+                <label>Phone</label>
+                <input name="phone" required type="text" value="{{ student.phone }}" />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label>Alternative Phone (optional)</label>
+                <input name="alternative_phone" type="text" value="{{ student.alternative_phone or '' }}" />
+              </div>
+              <div class="field">
+                <label> </label>
+                <div class="note">
+                  <i class="fa-solid fa-pen"></i>
+                  Changes are saved immediately after clicking Update.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="fees" class="form-section">
+            <h3><i class="fa-solid fa-receipt"></i> Fee Details</h3>
+            <div class="grid2">
+              <div class="field">
+                <label>Total Amount</label>
+                <input name="total_amount" required type="number" min="0" step="0.01" value="{{ student.total_amount }}" />
+              </div>
+              <div class="field">
+                <label> </label>
+                <div class="note note--accent">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                  Documents remain optional on edit.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="documents" class="form-section">
+            <h3><i class="fa-solid fa-file-arrow-up"></i> Documents</h3>
+            <div class="doc-grid">
+              <div class="field">
+                <label>Aadhar Card</label>
+                <input name="aadhar_file" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                {% if student.aadhar_filename %}
+                  <div class="existing">Current: {{ student.aadhar_filename }}</div>
+                {% endif %}
+              </div>
+              <div class="field">
+                <label>T.C / Transfer Certificate</label>
+                <input name="tc_file" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                {% if student.tc_filename %}
+                  <div class="existing">Current: {{ student.tc_filename }}</div>
+                {% endif %}
+              </div>
+              <div class="field">
+                <label>Caste Certificate</label>
+                <input name="caste_certificate_file" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                {% if student.caste_certificate_filename %}
+                  <div class="existing">Current: {{ student.caste_certificate_filename }}</div>
+                {% endif %}
+              </div>
+              <div class="field">
+                <label>Student Photo</label>
+                <input name="photo_file" type="file" accept=".jpg,.jpeg,.png" />
+                {% if student.photo_filename %}
+                  <div class="existing">Current: {{ student.photo_filename }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Update
+            </button>
+            <a class="btn btn--danger" href="{{ url_for('student_management', class_level=student.class_level) }}">
+              <i class="fa-solid fa-arrow-left"></i>
+              Back to Students
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

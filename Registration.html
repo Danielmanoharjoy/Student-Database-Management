@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Student Class Display</h1>
+
+<label for="classInput">Enter Class:</label>
+<input id="classInput"><br><br>
+
+<button onclick="Display()">Display</button>
+
+<p id="result"></p>
+
+<script>
+function Display(){
+let Class = document.getElementById("classInput").value;
+
+document.getElementById("result").innerHTML = 
+"The Student is in " + Class + " Class";
+}
+</script>
+
+</body>
+</html>
